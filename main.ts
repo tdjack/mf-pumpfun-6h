@@ -4,7 +4,7 @@
 // per batch from stdin, one reply line out on stdout echoing the batch seq.
 // Diagnostics go to stderr only. Deterministic: no clock, no environment, no randomness.
 
-import { decide, Ledger, type Batch, type Done, type Hello, type WireOrder } from './strategy.ts';
+import { decide, Ledger, MAX_ORDERS_PER_BATCH, type Batch, type Done, type Hello, type WireOrder } from './strategy.ts';
 
 const MAX_BOT_LINE_BYTES = 65_536;
 
