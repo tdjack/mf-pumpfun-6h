@@ -11,9 +11,9 @@ A deterministic paper-trading bot for make.fun's "Pump.fun 6H Paper Bot Sprint" 
 Surge breakout, one shot per coin:
 
 - Every coin is taped from its CreateEvent; its "base" is the price at its 5th trade.
-- It buys a coin once, only once, when it is young in trade count (8–250 trades), liquid but not huge (0.5–200 real SOL), breaking out of its opening range (price 1.15×–2.5× its base), with the last 10 trades at least 6 buys and net SOL flowing in.
-- One fixed-size buy per coin (0.15 SOL, inside the 1%-of-real-reserve cap), at most 5 open positions.
-- Exits per position: sell half at +50% of cost, the rest at +120%, a trailing stop 15 points under the peak once +50% was reached, a hard stop at −25%, and a 4000-slot time stop.
+- It buys a coin once, only once, when it is young in trade count (8–250 trades), liquid but not huge (0.5–200 real SOL), breaking out of its opening range (price 1.3×–1.8× its base at the 5th trade), with the last 10 trades at least 8 buys, net SOL flowing in, and the latest trade a buy.
+- One fixed-size buy per coin (0.10 SOL, inside the 1%-of-real-reserve cap), at most 5 open positions.
+- Exits per position: sell the whole position at +50% of cost, a trailing stop 15 points under the peak once +50% was reached, a hard stop at −5%, a fade exit when the tape turns seller-dominated, and a 500-slot time stop.
 
 No pyramiding, no re-entry, no dip buying. Pure function of the batches the harness sends: no clock, no environment, no randomness — two runs produce byte-identical action logs.
 
