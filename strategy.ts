@@ -37,14 +37,14 @@ export const PARAMS = {
   // Exits: value/cost ratios. The position exits whole at the take-profit; there is
   // no partial take: sweeps showed selling half early forfeits the rest's run.
   takeProfitAt: 1.5,
-  stopAt: 0.95,
+  stopAt: 0.97,
   trailDrop: 0.15,
   // Exits: sell the rest when the tape turns seller-dominated (at most 2 buys in the
   // last flow window and net SOL flowing out).
   fadeExit: true,
   fadeMaxBuys: 2,
   // Exits: slots after the buy decision before a time stop.
-  maxHoldSlots: 500,
+  maxHoldSlots: 700,
 } as const;
 
 
